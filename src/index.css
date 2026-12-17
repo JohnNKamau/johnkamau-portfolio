@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "DM Sans", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --color-paper: #f6f5f0;
+  --color-ink: #19201e;
+  --color-muted: #737a73;
+  --color-line: #dcded6;
+  --color-lime: #c6ef6d;
+  --color-forest: #536b31;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f6f5f0;
+  color: #19201e;
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: #19201e;
+  background: #c6ef6d;
+}
+
+:focus-visible {
+  outline: 2px solid #6e8a37;
+  outline-offset: 4px;
+}
+
+.serif-accent {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-art-grid {
+  background-image:
+    linear-gradient(#d4d7cc 1px, transparent 1px),
+    linear-gradient(90deg, #d4d7cc 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.project-lines::before,
+.project-lines::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgb(25 32 30 / 13%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.project-lines::before {
+  width: 390px;
+  height: 180px;
+  transform: rotate(-27deg);
+}
+
+.project-lines::after {
+  width: 300px;
+  height: 340px;
+  transform: rotate(35deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
